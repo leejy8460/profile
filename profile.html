@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>김민수 | Software Developer</title>
+  <style>
+    :root {
+      --navy: #0a192f;
+      --light-navy: #112240;
+      --lightest-navy: #233554;
+      --slate: #8892b0;
+      --light-slate: #a8b2d1;
+      --lightest-slate: #ccd6f6;
+      --white: #e6f1ff;
+      --green: #64ffda;
+      --green-tint: rgba(100, 255, 218, 0.1);
+      --font-sans: "Calibre", "Inter", "Segoe UI", "Malgun Gothic", sans-serif;
+      --font-mono: "SF Mono", "Fira Code", "Consolas", monospace;
+      --fz-xs: 13px;
+      --fz-sm: 14px;
+      --fz-md: 16px;
+      --fz-lg: 18px;
+      --fz-xl: 20px;
+      --fz-xxl: 24px;
+      --fz-heading: 32px;
+      --transition: all 0.25s cubic-bezier(0.645, 0.045, 0.355, 1);
+      --sidebar-width: 300px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scrollbar-color: var(--dark-slate) var(--navy);
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--navy);
+      color: var(--slate);
+      line-height: 1.6;
+      font-size: var(--fz-lg);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+      transition: var(--transition);
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 0;
+      background: var(--green);
+      color: var(--navy);
+      padding: 0.5rem 1rem;
+      z-index: 999;
+    }
+
+    .skip-link:focus {
+      top: 0;
+    }
+
+    .page {
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: var(--sidebar-width);
+      padding: 0 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 10;
+    }
+
+    .sidebar-inner {
+      padding-top: 80px;
+    }
+
+    .sidebar-photo-wrap {
+      position: relative;
+      width: 148px;
+      height: 148px;
+      margin-bottom: 28px;
+    }
+
+    .sidebar-photo-wrap::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 2px solid var(--green);
+      transform: translate(6px, 6px);
+      transition: var(--transition);
+      opacity: 0.85;
+    }
+
+    .sidebar-photo-wrap:hover::before {
+      transform: translate(4px, 4px);
+    }
+
+    .sidebar-photo-wrap img {
+      position: relative;
+      z-index: 1;
+      width: 148px;
+      height: 148px;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 50%;
+      filter: grayscale(30%) contrast(1.05);
+      transition: var(--transition);
+      box-shadow: 0 12px 40px -18px rgba(2, 12, 27, 0.9);
+    }
+
+    .sidebar-photo-wrap:hover img {
+      filter: none;
+    }
+
+    .sidebar h1 {
+      font-size: clamp(28px, 5vw, 36px);
+      font-weight: 700;
+      color: var(--lightest-slate);
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    .sidebar .subtitle {
+      font-size: var(--fz-xl);
+      color: var(--light-slate);
+      margin-bottom: 16px;
+    }
+
+    .sidebar .tagline {
+      font-size: var(--fz-md);
+      color: var(--slate);
+      line-height: 1.5;
+      max-width: 240px;
+    }
+
+    .sidebar-nav {
+      margin-top: 48px;
+      display: none;
+    }
+
+    .sidebar-nav li {
+      margin-bottom: 8px;
+    }
+
+    .sidebar-nav a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 0;
+      font-family: var(--font-mono);
+      font-size: var(--fz-xs);
+      color: var(--slate);
+      letter-spacing: 0.04em;
+    }
+
+    .sidebar-nav a span.num {
+      color: var(--green);
+    }
+
+    .sidebar-nav a:hover,
+    .sidebar-nav a.active {
+      color: var(--green);
+    }
+
+    .sidebar-nav a.active span.bar {
+      width: 48px;
+    }
+
+    .sidebar-nav a span.bar {
+      display: inline-block;
+      width: 0;
+      height: 1px;
+      background: var(--green);
+      transition: var(--transition);
+    }
+
+    .social-links {
+      display: flex;
+      gap: 16px;
+      padding-bottom: 40px;
+    }
+
+    .social-links a {
+      color: var(--light-slate);
+      font-size: var(--fz-xl);
+    }
+
+    .social-links a:hover {
+      color: var(--green);
+      transform: translateY(-3px);
+    }
+
+    /* Main */
+    main {
+      margin-left: var(--sidebar-width);
+      width: calc(100% - var(--sidebar-width));
+      min-height: 100vh;
+    }
+
+    .main-inner {
+      max-width: 740px;
+      padding: 96px 80px 120px 40px;
+      margin: 0 auto 0 0;
+    }
+
+    section {
+      margin-bottom: 96px;
+      scroll-margin-top: 32px;
+    }
+
+    section:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: var(--fz-heading);
+      font-weight: 600;
+      color: var(--lightest-slate);
+      white-space: nowrap;
+      margin-bottom: 32px;
+    }
+
+    .section-heading::after {
+      content: "";
+      display: block;
+      width: 100%;
+      max-width: 300px;
+      height: 1px;
+      background: var(--lightest-navy);
+    }
+
+    .section-heading span {
+      font-family: var(--font-mono);
+      font-size: var(--fz-sm);
+      font-weight: 400;
+      color: var(--green);
+    }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 260px;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .profile-photo-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 260px;
+      margin-left: auto;
+    }
+
+    .profile-photo-wrap::before {
+      content: "";
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      width: 100%;
+      height: 100%;
+      border: 2px solid var(--green);
+      border-radius: 6px;
+      transition: var(--transition);
+      z-index: 0;
+    }
+
+    .profile-photo-wrap::after {
+      content: "";
+      position: absolute;
+      inset: -12px;
+      background: radial-gradient(circle at top, rgba(100, 255, 218, 0.08), transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .profile-photo-wrap:hover::before {
+      top: 14px;
+      left: 14px;
+    }
+
+    .profile-photo-wrap img {
+      position: relative;
+      z-index: 1;
+      display: block;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      object-position: center 15%;
+      border-radius: 6px;
+      filter: grayscale(100%) contrast(1.05);
+      transition: var(--transition);
+      box-shadow: 0 20px 40px -24px rgba(2, 12, 27, 0.95);
+    }
+
+    .profile-photo-wrap:hover img {
+      filter: none;
+    }
+
+    .about-text p {
+      margin-bottom: 20px;
+    }
+
+    .about-text p:last-child {
+      margin-bottom: 0;
+    }
+
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 24px;
+    }
+
+    .skills-list li {
+      font-family: var(--font-mono);
+      font-size: var(--fz-xs);
+      color: var(--light-slate);
+      padding: 6px 12px;
+      background: var(--green-tint);
+      border-radius: 999px;
+    }
+
+    /* Experience */
+    .experience-list {
+      position: relative;
+    }
+
+    .experience-item {
+      position: relative;
+      padding: 16px 16px 16px 24px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+      cursor: default;
+      transition: var(--transition);
+    }
+
+    .experience-item::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--lightest-navy);
+      border-radius: 4px;
+      transition: var(--transition);
+    }
+
+    .experience-item:hover,
+    .experience-item.active {
+      background: var(--green-tint);
+    }
+
+    .experience-item:hover::before,
+    .experience-item.active::before {
+      background: var(--green);
+    }
+
+    .exp-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .exp-title {
+      font-size: var(--fz-md);
+      font-weight: 500;
+      color: var(--lightest-slate);
+    }
+
+    .exp-title .company {
+      color: var(--green);
+    }
+
+    .exp-period {
+      font-family: var(--font-mono);
+      font-size: var(--fz-xs);
+      color: var(--slate);
+    }
+
+    .exp-role {
+      font-size: var(--fz-sm);
+      color: var(--light-slate);
+      margin-bottom: 12px;
+    }
+
+    .exp-desc {
+      font-size: var(--fz-sm);
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .exp-desc ul {
+      margin-top: 8px;
+      padding-left: 18px;
+    }
+
+    .exp-desc li {
+      list-style: disc;
+      margin-bottom: 6px;
+    }
+
+    .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tech-tags li {
+      font-family: var(--font-mono);
+      font-size: var(--fz-xs);
+      color: var(--light-slate);
+    }
+
+    /* Philosophy / Quote */
+    .quote-block {
+      border-left: 2px solid var(--green);
+      padding-left: 24px;
+      margin-bottom: 24px;
+    }
+
+    .quote-block blockquote {
+      font-size: var(--fz-xl);
+      font-weight: 600;
+      color: var(--lightest-slate);
+      margin-bottom: 16px;
+    }
+
+    .quote-block p {
+      font-size: var(--fz-sm);
+    }
+
+    /* Strengths grid */
+    .strength-grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .strength-card {
+      background: var(--light-navy);
+      border-radius: 4px;
+      padding: 24px;
+      transition: var(--transition);
+    }
+
+    .strength-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 30px -15px rgba(2, 12, 27, 0.7);
+    }
+
+    .strength-card h3 {
+      font-size: var(--fz-md);
+      color: var(--lightest-slate);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .strength-card h3 svg {
+      width: 18px;
+      height: 18px;
+      color: var(--green);
+    }
+
+    .strength-card p {
+      font-size: var(--fz-sm);
+    }
+
+    /* Goals */
+    .goals-list li {
+      position: relative;
+      padding-left: 28px;
+      margin-bottom: 20px;
+      font-size: var(--fz-sm);
+    }
+
+    .goals-list li::before {
+      content: "▹";
+      position: absolute;
+      left: 0;
+      color: var(--green);
+      font-size: var(--fz-md);
+    }
+
+    .goals-list li strong {
+      display: block;
+      color: var(--lightest-slate);
+      font-size: var(--fz-md);
+      margin-bottom: 4px;
+    }
+
+    /* Email button */
+    .email-link {
+      display: inline-block;
+      margin-top: 48px;
+      padding: 18px 28px;
+      font-family: var(--font-mono);
+      font-size: var(--fz-sm);
+      color: var(--green);
+      border: 1px solid var(--green);
+      border-radius: 4px;
+      transition: var(--transition);
+    }
+
+    .email-link:hover {
+      background: var(--green-tint);
+    }
+
+    /* Mobile header */
+    .mobile-header {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(10, 25, 47, 0.85);
+      backdrop-filter: blur(10px);
+      padding: 16px 24px;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--lightest-navy);
+    }
+
+    .mobile-header .logo {
+      font-size: var(--fz-md);
+      font-weight: 700;
+      color: var(--green);
+      font-family: var(--font-mono);
+    }
+
+    .menu-toggle {
+      background: none;
+      border: none;
+      color: var(--green);
+      font-size: 24px;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 99;
+      background: var(--light-navy);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+    }
+
+    .mobile-nav.open {
+      display: flex;
+    }
+
+    .mobile-nav a {
+      font-family: var(--font-mono);
+      font-size: var(--fz-lg);
+      color: var(--lightest-slate);
+    }
+
+    .mobile-nav a:hover {
+      color: var(--green);
+    }
+
+    /* Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    footer {
+      margin-top: 96px;
+      padding-top: 24px;
+      font-family: var(--font-mono);
+      font-size: var(--fz-xs);
+      text-align: left;
+    }
+
+    footer a {
+      color: var(--green);
+    }
+
+    .mobile-header .header-profile {
+      display: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top;
+      border: 2px solid rgba(100, 255, 218, 0.45);
+    }
+
+    .mobile-header .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    @media (min-width: 1080px) {
+      .sidebar-nav {
+        display: block;
+      }
+    }
+
+    @media (max-width: 1079px) {
+      :root {
+        --sidebar-width: 0px;
+      }
+
+      .sidebar {
+        display: none;
+      }
+
+      main {
+        margin-left: 0;
+        width: 100%;
+      }
+
+      .main-inner {
+        padding: 100px 24px 80px;
+        max-width: 100%;
+      }
+
+      .mobile-header {
+        display: flex;
+      }
+
+      .section-heading::after {
+        max-width: 120px;
+      }
+
+      .mobile-header .header-profile {
+        display: block;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .profile-photo-wrap {
+        max-width: 220px;
+        margin: 0 auto 36px;
+        order: -1;
+      }
+
+      .about-grid .about-text {
+        order: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to Content</a>
+
+  <div class="mobile-header">
+    <div class="header-left">
+      <img src="Face.jpg" alt="김민수 프로필" class="header-profile">
+      <span class="logo">김민수</span>
+    </div>
+    <button class="menu-toggle" id="menuToggle" aria-label="메뉴">☰</button>
+  </div>
+
+  <nav class="mobile-nav" id="mobileNav">
+    <a href="#about" data-close>01. About</a>
+    <a href="#experience" data-close>02. Experience</a>
+    <a href="#philosophy" data-close>03. Philosophy</a>
+    <a href="#goals" data-close>04. Goals</a>
+  </nav>
+
+  <div class="page">
+    <aside class="sidebar">
+      <div class="sidebar-inner">
+        <div class="sidebar-photo-wrap">
+          <img src="Face.jpg" alt="김민수 프로필 사진">
+        </div>
+        <h1>김민수</h1>
+        <p class="subtitle">Software Developer</p>
+        <p class="tagline">사용자에게 가치 있는 서비스를 만드는 개발자입니다.</p>
+
+        <nav aria-label="In-page navigation">
+          <ol class="sidebar-nav" id="sidebarNav">
+            <li><a href="#about"><span class="num">01.</span> About <span class="bar"></span></a></li>
+            <li><a href="#experience"><span class="num">02.</span> Experience <span class="bar"></span></a></li>
+            <li><a href="#philosophy"><span class="num">03.</span> Philosophy <span class="bar"></span></a></li>
+            <li><a href="#goals"><span class="num">04.</span> Goals <span class="bar"></span></a></li>
+          </ol>
+        </nav>
+      </div>
+
+      <ul class="social-links">
+        <li>
+          <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 114.126 0 2.063 2.063 0 01-2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="mailto:minsu.kim@email.com" aria-label="Email">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </a>
+        </li>
+      </ul>
+    </aside>
+
+    <main id="content">
+      <div class="main-inner">
+
+        <section id="about" class="reveal">
+          <h2 class="section-heading"><span>01.</span> About Me</h2>
+          <div class="about-grid">
+            <div class="about-text">
+              <p>
+                안녕하세요! 저는 <span style="color: var(--lightest-slate);">김민수</span>이고,
+                사용자에게 가치 있는 서비스를 만드는 일을 좋아하는 소프트웨어 개발자입니다.
+                대학에서 컴퓨터공학을 전공하며 프로그래밍의 기초를 다졌고,
+                졸업 후 2년간 스타트업에서 웹 개발 업무를 담당했습니다.
+              </p>
+              <p>
+                빠르게 변화하는 IT 업계에서 새로운 기술을 학습하고 적용하는 것에 큰 흥미를 느끼며,
+                특히 사용자 경험을 개선하는 기술적 솔루션을 찾는 것을 좋아합니다.
+                혁신적인 기술력과 우수한 개발 문화를 갖춘 환경에서
+                의미 있는 프로젝트에 기여하고 싶습니다.
+              </p>
+              <p>
+                꾸준한 학습, 팀과의 협업, 문제 해결을 중요하게 생각하며
+                완벽주의 성향은 우선순위를 명확히 하는 방식으로 균형을 맞추고 있습니다.
+              </p>
+              <ul class="skills-list">
+                <li>JavaScript</li>
+                <li>TypeScript</li>
+                <li>React</li>
+                <li>React Native</li>
+                <li>Node.js</li>
+                <li>REST API</li>
+                <li>Cloud</li>
+                <li>Microservices</li>
+              </ul>
+            </div>
+            <div class="profile-photo-wrap">
+              <img src="Face.jpg" alt="김민수 프로필 사진">
+            </div>
+          </div>
+        </section>
+
+        <section id="experience" class="reveal">
+          <h2 class="section-heading"><span>02.</span> Experience</h2>
+          <div class="experience-list" id="expList">
+
+            <article class="experience-item active">
+              <div class="exp-header">
+                <h3 class="exp-title"><span class="company">스타트업</span> · 웹 개발</h3>
+                <span class="exp-period">2022 — 2024</span>
+              </div>
+              <p class="exp-role">Software Developer · Full-time</p>
+              <div class="exp-desc">
+                <p>졸업 후 2년간 스타트업에서 웹 개발 업무를 담당했습니다. 사용자 경험 개선을 위한 기술적 솔루션을 설계하고 구현했습니다.</p>
+                <ul>
+                  <li>웹 서비스 프론트엔드 및 백엔드 개발</li>
+                  <li>개발자, 디자이너, 기획자와의 협업을 통한 기능 구현</li>
+                  <li>코드 리뷰 및 기술 공유 문화에 기여</li>
+                </ul>
+              </div>
+              <ul class="tech-tags">
+                <li>JavaScript</li>
+                <li>React</li>
+                <li>Node.js</li>
+                <li>REST API</li>
+              </ul>
+            </article>
+
+            <article class="experience-item">
+              <div class="exp-header">
+                <h3 class="exp-title"><span class="company">교내 해커톤</span> · 지역 상권 활성화 앱</h3>
+                <span class="exp-period">대학 3학년</span>
+              </div>
+              <p class="exp-role">Team Lead · 우수상 수상</p>
+              <div class="exp-desc">
+                <p>5명의 팀원과 함께 48시간 동안 React Native로 모바일 앱을 완성했습니다. 팀장으로서 백엔드 API 설계부터 프론트엔드 구현까지 전 과정에 참여했습니다.</p>
+                <ul>
+                  <li>풀스택 개발 경험 및 API 설계</li>
+                  <li>팀원 역량 파악 및 업무 분배 리더십</li>
+                </ul>
+              </div>
+              <ul class="tech-tags">
+                <li>React Native</li>
+                <li>API Design</li>
+                <li>Mobile</li>
+              </ul>
+            </article>
+
+            <article class="experience-item">
+              <div class="exp-header">
+                <h3 class="exp-title"><span class="company">컴퓨터공학과 학회</span> · 멘토링</h3>
+                <span class="exp-period">대학 4년</span>
+              </div>
+              <p class="exp-role">Programming Mentor</p>
+              <div class="exp-desc">
+                <p>후배들에게 프로그래밍을 가르치는 멘토링을 4년간 진행했습니다. 복잡한 개념을 쉽게 설명하는 능력을 키웠습니다.</p>
+                <ul>
+                  <li>프로그래밍 기초 및 알고리즘 멘토링</li>
+                  <li>현재 팀 내 코드 리뷰와 기술 공유에 활용</li>
+                </ul>
+              </div>
+              <ul class="tech-tags">
+                <li>Mentoring</li>
+                <li>Code Review</li>
+                <li>Knowledge Sharing</li>
+              </ul>
+            </article>
+
+          </div>
+        </section>
+
+        <section id="philosophy" class="reveal">
+          <h2 class="section-heading"><span>03.</span> Philosophy</h2>
+          <div class="quote-block">
+            <blockquote>"기술은 사람을 위해 존재한다"</blockquote>
+            <p>
+              개발자로서 항상 사용자의 관점에서 생각하려 노력합니다.
+              아무리 기술적으로 뛰어난 코드라도 실제 사용자에게 도움이 되지 않는다면 의미가 없다고 생각합니다.
+              사용자가 더 편리하고 효율적으로 업무를 처리할 수 있도록 돕는 것이 개발자의 사명이라고 믿습니다.
+            </p>
+          </div>
+
+          <div class="strength-grid">
+            <div class="strength-card">
+              <h3>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                꾸준한 학습 의지
+              </h3>
+              <p>새로운 기술 트렌드에 관심이 많아 개인 시간을 활용해 온라인 강의를 수강하고 사이드 프로젝트를 진행합니다.</p>
+            </div>
+            <div class="strength-card">
+              <h3>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+                협업과 소통
+              </h3>
+              <p>팀 프로젝트에서 개발자, 디자이너, 기획자와 원활히 소통하며 공동의 목표 달성을 중요하게 생각합니다.</p>
+            </div>
+            <div class="strength-card">
+              <h3>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3M12 17h.01"/></svg>
+                문제 해결 지향적
+              </h3>
+              <p>복잡한 버그나 기술적 이슈에 직면했을 때 포기하지 않고 다양한 접근 방법을 시도하여 해결책을 찾습니다.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="goals" class="reveal">
+          <h2 class="section-heading"><span>04.</span> Goals</h2>
+          <ul class="goals-list">
+            <li>
+              <strong>단기 목표</strong>
+              개발 문화와 코딩 컨벤션에 빠르게 적응하고, 맡은 업무를 성실히 수행하며
+              비즈니스 도메인 이해도를 높이겠습니다.
+            </li>
+            <li>
+              <strong>중장기 목표</strong>
+              기술 리더로 성장하여 주니어 개발자 멘토링, 새로운 기술 도입과
+              개발 프로세스 개선, 클라우드·MSA 전문성으로 서비스 확장성과 안정성 향상에 기여하겠습니다.
+            </li>
+            <li>
+              <strong>궁극적 목표</strong>
+              IT 업계에서 인정받는 개발자가 되어, 사용자에게 진정한 가치를 제공하는
+              혁신적인 서비스 개발에 핵심적인 역할을 담당하고 싶습니다.
+            </li>
+          </ul>
+
+          <a class="email-link" href="mailto:minsu.kim@email.com">Say Hello</a>
+        </section>
+
+        <footer>
+          <p>Built by 김민수 · Inspired by <a href="https://brittanychiang.com" target="_blank" rel="noopener noreferrer">Brittany Chiang</a></p>
+        </footer>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const sidebarNav = document.getElementById("sidebarNav");
+    const navLinks = sidebarNav ? sidebarNav.querySelectorAll("a") : [];
+    const sections = document.querySelectorAll("section[id]");
+    const revealEls = document.querySelectorAll(".reveal");
+    const expItems = document.querySelectorAll(".experience-item");
+    const menuToggle = document.getElementById("menuToggle");
+    const mobileNav = document.getElementById("mobileNav");
+
+    menuToggle.addEventListener("click", () => {
+      mobileNav.classList.toggle("open");
+    });
+
+    mobileNav.querySelectorAll("[data-close]").forEach((link) => {
+      link.addEventListener("click", () => {
+        mobileNav.classList.remove("open");
+      });
+    });
+
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) entry.target.classList.add("visible");
+        });
+      },
+      { threshold: 0.1 }
+    );
+    revealEls.forEach((el) => revealObserver.observe(el));
+
+    const sectionObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute("id");
+            navLinks.forEach((link) => {
+              link.classList.toggle("active", link.getAttribute("href") === "#" + id);
+            });
+          }
+        });
+      },
+      { rootMargin: "-40% 0px -40% 0px" }
+    );
+    sections.forEach((section) => sectionObserver.observe(section));
+
+    expItems.forEach((item) => {
+      item.addEventListener("mouseenter", () => {
+        expItems.forEach((el) => el.classList.remove("active"));
+        item.classList.add("active");
+      });
+    });
+
+    document.querySelector("#about.reveal").classList.add("visible");
+  </script>
+</body>
+</html>
